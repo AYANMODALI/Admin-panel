@@ -1,0 +1,85 @@
+.tp-tier-name {
+  color: var(--tp-tier-fallback, #e2e8f0);
+  -webkit-text-fill-color: transparent;
+  background-repeat: repeat;
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  font-weight: 800;
+}
+.tp-tier-name-bronze {
+  filter: drop-shadow(0 1px 2px #000000e0);
+  background-image: linear-gradient(100deg,#9a531d 0%,#d4883e 28%,#f5c38e 50%,#d4883e 72%,#9a531d 100%);
+  animation: 4.6s ease-in-out infinite tp-anim-bronze-sheen;
+}
+.tp-tier-name-silver {
+  filter: drop-shadow(0 1px 2px #000000e0);
+  background-image: linear-gradient(100deg,#74849a 0%,#b4c2d4 28%,#f8fafc 50%,#94a3b8 72%,#74849a 100%);
+  animation: 3.8s linear infinite tp-anim-gold-flow;
+}
+.tp-tier-name-gold {
+  filter: drop-shadow(0 1px 2px #000000e0);
+  background-image: linear-gradient(100deg,#b45309 0%,#eab308 26%,#fef08a 50%,#f59e0b 74%,#b45309 100%);
+  animation: 3.6s linear infinite tp-anim-gold-flow;
+}
+.tp-tier-premium {
+  position: relative; display: inline-block; isolation: isolate; overflow: visible;
+  -webkit-text-fill-color: initial; background: none;
+}
+.tp-tier-text {
+  position: relative; z-index: 2; display: inline-block;
+  color: var(--tp-tier-fallback, #e2e8f0);
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: 6s linear infinite tp-anim-gold-flow;
+}
+.tp-tier-name-platinum .tp-tier-text { background-image: linear-gradient(100deg,#0284c7 0%,#67e8f9 25%,#fff 50%,#bae6fd 75%,#0284c7 100%); filter: drop-shadow(0 1px 4px rgba(56,189,248,0.55)); }
+.tp-tier-name-diamond .tp-tier-text { background-image: linear-gradient(100deg,#6d28d9 0%,#c4b5fd 25%,#fff 50%,#a78bfa 75%,#6d28d9 100%); filter: drop-shadow(0 1px 4px rgba(139,92,246,0.55)); }
+.tp-tier-name-mythic .tp-tier-text { background-image: linear-gradient(100deg,#be185d 0%,#f472b6 25%,#ffe4ef 50%,#fb7185 75%,#be185d 100%); filter: drop-shadow(0 1px 4px rgba(244,114,182,0.55)); animation-duration: 3.4s; }
+.tp-tier-name-legend .tp-tier-text { background-image: linear-gradient(100deg,#92400e 0%,#f59e0b 25%,#fef9c3 50%,#fbbf24 75%,#92400e 100%); filter: drop-shadow(0 1px 4px rgba(245,158,11,0.6)); }
+.tp-tier-name-champion .tp-tier-text { background-image: linear-gradient(100deg,#dc2626 0%,#fb923c 25%,#fef3c7 50%,#f97316 75%,#dc2626 100%); filter: drop-shadow(0 1px 4px rgba(249,115,22,0.6)); }
+.tp-tier-name-hero .tp-tier-text { background-image: linear-gradient(100deg,#047857 0%,#34d399 25%,#ecfdf5 50%,#2dd4bf 75%,#047857 100%); filter: drop-shadow(0 1px 4px rgba(16,185,129,0.55)); }
+.tp-tier-name-immortal .tp-tier-text { background-image: linear-gradient(100deg,#991b1b 0%,#f43f5e 25%,#ffe4e6 50%,#e11d48 75%,#991b1b 100%); filter: drop-shadow(0 1px 4px rgba(225,29,72,0.6)); }
+.tp-tier-name-celestial .tp-tier-text { background-image: linear-gradient(100deg,#3730a3 0%,#818cf8 25%,#eef2ff 50%,#67e8f9 75%,#3730a3 100%); filter: drop-shadow(0 1px 4px rgba(129,140,248,0.6)); }
+.tp-tier-name-cosmic .tp-tier-text { background-image: linear-gradient(100deg,#7e22ce 0%,#e879f9 25%,#faf5ff 50%,#38bdf8 75%,#7e22ce 100%); filter: drop-shadow(0 1px 4px rgba(168,85,247,0.6)); }
+.tp-tier-name-divine .tp-tier-text { background-image: linear-gradient(100deg,#b45309 0%,#facc15 24%,#fff 50%,#fde047 76%,#b45309 100%); filter: drop-shadow(0 1px 4px rgba(250,204,21,0.65)); }
+.tp-tier-name-god .tp-tier-text { background-image: linear-gradient(100deg,#38bdf8 0%,#fff 28%,#fde68a 50%,#c4b5fd 74%,#38bdf8 100%); filter: drop-shadow(0 1px 5px rgba(59,130,246,0.75)); }
+
+/* Particles */
+.tp-tier-spark { position: absolute; pointer-events: none; z-index: 3; width: 4px; height: 4px; border-radius: 999px; opacity: 0; }
+.tp-spark-plat { background: #67e8f9; box-shadow: 0 0 6px #67e8f9; animation: tp-fall-drift 6.5s ease-in-out infinite; }
+.tp-spark-diam { width: 5px; height: 6px; clip-path: polygon(50% 0%,90% 35%,50% 100%,10% 35%); background: #ddd6fe; animation: tp-fall-drift 7s ease-in-out infinite; }
+.tp-spark-mythic { width: 6px; height: 4px; border-radius: 150% 0; background: linear-gradient(135deg,#ffe4ef,#f472b6); animation: tp-sakura-drift 6s ease-in-out infinite; }
+.tp-spark-legend { background: #fde047; box-shadow: 0 0 6px #fbbf24; animation: tp-fall-drift 6.8s ease-in-out infinite; }
+.tp-spark-champ { bottom: -4px; background: #fef08a; box-shadow: 0 0 6px #f97316; animation: tp-rise-ember 4.8s ease-in-out infinite; }
+.tp-spark-hero { background: #5eead4; box-shadow: 0 0 8px #34d399; animation: tp-sakura-drift 6.2s ease-in-out infinite; }
+.tp-spark-immortal { background: #fda4af; box-shadow: 0 0 6px #f43f5e; animation: tp-fall-drift 6.6s ease-in-out infinite; }
+.tp-spark-cel { width: 16px; height: 1.5px; background: linear-gradient(90deg,transparent,#67e8f9,#fff); animation: tp-comet-pass 6s ease-out infinite; }
+.tp-spark-cosmic { width: 6px; height: 6px; background: radial-gradient(circle,#faf5ff,#e879f9,#9333ea); box-shadow: 0 0 6px #e879f9; animation: tp-float-orb 5.5s ease-in-out infinite; }
+.tp-spark-divine { width: 12px; height: 4px; border: 1px solid #fef08a; background: transparent; top: -6px; left: 25%; opacity: 0.8; animation: tp-halo-bob 4s ease-in-out infinite; }
+.tp-god-ring {
+  position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin-left: -21px; margin-top: -21px;
+  border-radius: 999px; border: 1px dashed rgba(103,232,249,0.7); z-index: 1; pointer-events: none;
+  box-shadow: 0 0 18px rgba(139,92,246,0.35); animation: tp-spin-slow 16s linear infinite;
+}
+
+@keyframes tp-anim-bronze-sheen { 0%,100% { background-position: 0%; } 50% { background-position: 100%; } }
+@keyframes tp-anim-gold-flow { 0% { background-position: 0%; } 100% { background-position: 200%; } }
+@keyframes tp-fall-drift { 0% { opacity: 0; transform: translate(0,-6px) scale(0.8); } 20% { opacity: 0.9; } 85% { opacity: 0.55; } 100% { opacity: 0; transform: translate(8px, 24px) scale(0.6); } }
+@keyframes tp-sakura-drift { 0% { opacity: 0; transform: translate(-4px,-6px) rotate(0deg); } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translate(18px, 24px) rotate(280deg); } }
+@keyframes tp-rise-ember { 0% { opacity: 0; transform: translateY(4px) scale(1); } 20% { opacity: 0.95; } 100% { opacity: 0; transform: translate(-6px,-22px) scale(0.4); } }
+@keyframes tp-comet-pass { 0% { opacity: 0; transform: rotate(150deg) translateX(-10px); } 15% { opacity: 1; } 40%,100% { opacity: 0; transform: rotate(150deg) translateX(28px); } }
+@keyframes tp-float-orb { 0%,100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-6px); } }
+@keyframes tp-halo-bob { 0%,100% { transform: translateY(0) rotate(-6deg); opacity: 0.65; } 50% { transform: translateY(-3px) rotate(4deg); opacity: 1; } }
+@keyframes tp-spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.tp-tier-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(13,16,33,0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-tier-name, .tp-tier-text, .tp-tier-spark, .tp-god-ring { animation: none !important; }
+}
