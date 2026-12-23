@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>AYANFLIX — Firebase Connection &amp; Security Check</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="adm-login-wrap" style="align-items:flex-start;padding-top:42px">
+      <div class="adm-login-card" style="max-width:720px">
+        <div class="af-row af-mb-2">
+          <img src="icons/logo-main.svg" alt="AYANFLIX" style="height:36px" />
+          <span class="af-chip af-chip-red">PRIVATE DIAGNOSTIC</span>
+        </div>
+        <h1 style="font-size:22px;font-weight:900">Firebase Connection &amp; Security Rules Lock</h1>
+        <p class="af-small af-muted af-mt-1">यह अलग HTML फ़ाइल है जिससे आपका मुख्य <code class="font-mono">index.html</code> पूरी तरह साफ़ रहता है। यह पेज कनेक्शन और Security Rules की जाँच करता है।</p>
+
+        <div class="adm-alert af-mt-3">
+          <strong>ज़रूरी सुरक्षा सच (100% साफ़ जानकारी):</strong><br/>
+          ब्राउज़र में चलने वाला <code class="font-mono">firebaseConfig</code> कभी भी पूरी तरह छुपाया नहीं जा सकता — कोई भी DevTools में देख सकता है। डेटा को असल में सुरक्षित रखने के लिए नीचे दिए गए 3 काम अनिवार्य हैं:
+          <ol style="margin:8px 0 0 18px">
+            <li><strong>Firebase Realtime Database Rules</strong> (<code class="font-mono">firebase/database.rules.json</code>) को Firebase Console में Paste &amp; Publish करें।</li>
+            <li><strong>Admin Custom Claim</strong> (<code class="font-mono">server/set-admin.js</code>) या लॉक की गई <code class="font-mono">admins/$uid</code> प्रविष्टि से ही Admin लिख पाएगा।</li>
+            <li><strong>Firebase App Check (reCAPTCHA)</strong> और <strong>Authorized Domains</strong> (केवल अपना डोमेन) चालू रखें।</li>
+          </ol>
+        </div>
+
+        <div class="adm-sec-box af-mt-3 af-stack">
+          <div id="fc-status" class="af-small af-muted">Initializing SDK...</div>
+          <div id="fc-uid-box" class="hidden af-small"><strong>Signed-in UID:</strong> <code id="fc-uid" class="font-mono" style="color:#E50914"></code></div>
+          <div class="af-wrap">
+            <button type="button" class="af-btn-red af-btn-sm" id="fc-test-rules">Test Security Rules Lock</button>
+            <button type="button" class="af-btn-ghost af-btn-sm" id="fc-google">Sign In (Google)</button>
+            <button type="button" class="af-btn-ghost af-btn-sm" id="fc-out">Sign Out</button>
+            <a href="admin.html" class="af-btn-ghost af-btn-sm">Open Admin Panel →</a>
+            <span class="af-chip">Standalone Admin Package</span>
+          </div>
+          <pre id="fc-log" style="background:#080808;border:1px solid #262626;border-radius:10px;padding:12px;font-size:12px;overflow-x:auto;color:#d4d4d4;font-family:var(--font-mono)">Ready.</pre>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/db-connector.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const st = document.getElementById("fc-status");
+        const log = document.getElementById("fc-log");
+        const ok = await AF.db.init();
+        if (!ok) {
+          st.textContent = "Offline: Could not load Firebase SDK (open via http/https with internet).";
+          return;
+        }
+        const cfg = AF.db.getConfig();
+        st.textContent = "Connected to project: " + cfg.projectId + " (" + cfg.databaseURL + ")";
+        AF.db.getAuth().onAuthStateChanged((u) => {
+          const box = document.getElementById("fc-uid-box");
+          if (u) {
+            box.classList.remove("hidden");
+            document.getElementById("fc-uid").textContent = u.uid + " (" + (u.email || "no-email") + ")";
+          } else {
+            box.classList.add("hidden");
+          }
+        });
+
+        document.getElementById("fc-google").onclick = async () => {
+          try { await AF.db.getAuth().signInWithPopup(new window.firebase.auth.GoogleAuthProvider()); }
+          catch (e) { log.textContent = "Google Login Error: " + e.message; }
+        };
+        document.getElementById("fc-out").onclick = () => AF.db.getAuth().signOut();
+
+        document.getElementById("fc-test-rules").onclick = async () => {
+          const db = AF.db.getRtdb();
+          const lines = [];
+          // 1. Check unauthorized write to /catalog/__lock_probe
+          try {
+            await db.ref("catalog/__lock_probe").set({ t: Date.now() });
+            await db.ref("catalog/__lock_probe").remove();
+            lines.push("⚠️ WARNING: Write to /catalog succeeded! If you are NOT signed in as Admin, publish firebase/database.rules.json immediately!");
+          } catch (e) {
+            lines.push("✅ GOOD: Write to /catalog blocked by Security Rules (" + e.code + ")");
+          }
+          // 2. Check reading /admins list directly
+          try {
+            await db.ref("admins").once("value");
+            lines.push("⚠️ WARNING: Parent /admins node is readable! Lock it down with firebase/database.rules.json.");
+          } catch (e) {
+            lines.push("✅ GOOD: Parent /admins list read blocked (" + e.code + ")");
+          }
+          // 3. Check reading /reports
+          try {
+            await db.ref("reports").once("value");
+            lines.push("ℹ️ /reports readable (should ONLY succeed when signed in as Admin).");
+          } catch (e) {
+            lines.push("✅ GOOD: /reports read blocked for non-admin (" + e.code + ")");
+          }
+          log.textContent = lines.join("
+");
+        };
+      });
+    </script>
+  </body>
+</html>
