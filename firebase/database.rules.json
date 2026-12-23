@@ -1,0 +1,93 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "catalog": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+    },
+    "banners": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+    },
+    "genres": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+    },
+    "settings": {
+      "public": {
+        ".read": true,
+        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      },
+      "private": {
+        ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "admins": {
+      ".read": false,
+      ".write": false,
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "users": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+        "isAdmin": {
+          ".write": false
+        },
+        "role": {
+          ".write": false
+        }
+      }
+    },
+    "leaderboard": {
+      ".read": true,
+      ".indexOn": [
+        "xp"
+      ],
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+    "watchlists": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "history": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "reports": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)",
+      "$repId": {
+        ".write": "auth != null && (!data.exists() || auth.token.admin === true || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+    "watchRooms": {
+      ".read": false,
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('hostId').val() === auth.uid || auth.token.admin === true)",
+        "members": {
+          "$memberId": {
+            ".write": "auth != null && $memberId === auth.uid"
+          }
+        },
+        "chat": {
+          "$msgId": {
+            ".write": "auth != null && !data.exists()"
+          }
+        }
+      }
+    }
+  }
+}
