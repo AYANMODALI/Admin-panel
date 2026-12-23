@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="afRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A36"/>
+      <stop offset="55%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </linearGradient>
+    <linearGradient id="afSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#E5E7EB"/>
+      <stop offset="100%" stop-color="#9CA3AF"/>
+    </linearGradient>
+    <filter id="afGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Crown perched cleanly on peak of A -->
+  <g transform="translate(56 4) rotate(14)" filter="url(#afGlow)">
+    <path d="M0 18 L3 5 L12 11 L19 1 L26 11 L35 5 L32 18 Z" fill="url(#afRed)"/>
+    <circle cx="3" cy="3.5" r="2.1" fill="#FF4D58"/>
+    <circle cx="19" cy="0" r="2.4" fill="#FF4D58"/>
+    <circle cx="35" cy="3.5" r="2.1" fill="#FF4D58"/>
+  </g>
+  <!-- Smooth back orbital arc -->
+  <path d="M12 72 C14 48, 54 32, 94 36 C106 37.5, 111 43, 108 50" stroke="url(#afRed)" stroke-width="4.8" stroke-linecap="round" fill="none" opacity="0.72"/>
+  <!-- Stylized sharp A -->
+  <path d="M60 22 L97 104 L78 104 L71 86 L49 86 L42 104 L23 104 Z" fill="url(#afSilver)"/>
+  <!-- Inner dark triangular aperture -->
+  <polygon points="60,44 68,72 52,72" fill="#080808"/>
+  <!-- Play triangle centered inside aperture -->
+  <polygon points="56,56 70,64 56,72" fill="url(#afRed)" filter="url(#afGlow)"/>
+  <!-- Smooth front orbital swoosh -->
+  <path d="M108 50 C104 68, 60 88, 22 86 C12 85.2, 9.5 79.5, 12 72" stroke="url(#afRed)" stroke-width="6.4" stroke-linecap="round" fill="none" filter="url(#afGlow)"/>
+</svg>

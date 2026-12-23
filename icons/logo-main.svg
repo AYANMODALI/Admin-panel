@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 112" fill="none">
+  <defs>
+    <linearGradient id="mr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E3A"/>
+      <stop offset="55%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </linearGradient>
+    <linearGradient id="ms" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C4CAD4"/>
+    </linearGradient>
+    <filter id="mg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(8, 3) scale(0.88)">
+    <g transform="translate(56 4) rotate(14)" filter="url(#mg)">
+      <path d="M0 18 L3 5 L12 11 L19 1 L26 11 L35 5 L32 18 Z" fill="url(#mr)"/>
+      <circle cx="3" cy="3.5" r="2.1" fill="#FF4D58"/>
+      <circle cx="19" cy="0" r="2.4" fill="#FF4D58"/>
+      <circle cx="35" cy="3.5" r="2.1" fill="#FF4D58"/>
+    </g>
+    <path d="M12 72 C14 48, 54 32, 94 36 C106 37.5, 111 43, 108 50" stroke="url(#mr)" stroke-width="4.8" stroke-linecap="round" fill="none" opacity="0.72"/>
+    <path d="M60 22 L97 104 L78 104 L71 86 L49 86 L42 104 L23 104 Z" fill="url(#ms)"/>
+    <polygon points="60,44 68,72 52,72" fill="#080808"/>
+    <polygon points="56,56 70,64 56,72" fill="url(#mr)" filter="url(#mg)"/>
+    <path d="M108 50 C104 68, 60 88, 22 86 C12 85.2, 9.5 79.5, 12 72" stroke="url(#mr)" stroke-width="6.4" stroke-linecap="round" fill="none" filter="url(#mg)"/>
+  </g>
+  <text x="122" y="68" font-family="Outfit, Montserrat, Noto Sans, sans-serif" font-weight="900" font-size="60" letter-spacing="-1.2" fill="url(#ms)">AYAN<tspan fill="url(#mr)">FLIX</tspan></text>
+  <line x1="124" y1="86" x2="156" y2="86" stroke="#E50914" stroke-width="2.2"/>
+  <text x="166" y="90" font-family="Plus Jakarta Sans, Noto Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.2" fill="#A0A0A0">WATCH BEYOND LIMITS</text>
+  <line x1="402" y1="86" x2="434" y2="86" stroke="#E50914" stroke-width="2.2"/>
+</svg>
